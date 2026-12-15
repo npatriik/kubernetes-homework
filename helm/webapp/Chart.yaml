@@ -1,0 +1,6 @@
+apiVersion: v2
+name: c3ijyqhw
+description: C3IJYQ Kubernetes homework - nginx frontend, Python backend, load generator, HPA
+type: application
+version: 0.1.0
+appVersion: "1.0"

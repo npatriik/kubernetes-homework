@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <title>Kubernetes homework</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 40px auto; }
+    button { margin: 4px; padding: 8px 14px; }
+    pre { background: #f4f4f4; padding: 12px; min-height: 80px; }
+  </style>
+</head>
+<body>
+  <h1>Kubernetes homework – C3IJYQ</h1>
+  <p>Nginx frontend + Python backend - <b>frissített oldal</b></p>
+  <button onclick="call('/api/message')">Üzenet</button>
+  <button onclick="call('/api/info')">Backend info</button>
+  <button onclick="call('/api/compute?seconds=5')">CPU-számítás (5 s)</button>
+  <pre id="out">Kattints egy gombra…</pre>
+  <script>
+    async function call(path) {
+      const out = document.getElementById('out');
+      out.textContent = 'Várakozás: ' + path + ' …';
+      try {
+        const r = await fetch(path);
+        out.textContent = r.status + '\n' + JSON.stringify(await r.json(), null, 2);
+      } catch (e) {
+        out.textContent = 'Hiba: ' + e;
+      }
+    }
+  </script>
+</body>
+</html>
