@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: python-backend
-          image: npatriik/python-homework:1.0
+          image: npatriik/python-homework:2.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000

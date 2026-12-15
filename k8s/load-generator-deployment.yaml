@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: load-generator
-          image: npatriik/python-homework:1.0
+          image: npatriik/python-homework:2.0
           env:
             - name: APP_MODE
               value: "load-generator"

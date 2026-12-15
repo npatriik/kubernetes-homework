@@ -34,7 +34,7 @@ def is_prime(n):
 
 @app.route("/api/message")
 def message():
-    return jsonify(message="Hello from Python!", application="Kubernetes homework")
+    return jsonify(message="Hello from Python v2!", application="Kubernetes homework")
 
 
 @app.route("/api/info")
