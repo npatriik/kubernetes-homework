@@ -1,0 +1,62 @@
+apiVersion: v1
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="hu">
+    <head>
+      <meta charset="utf-8">
+      <title>Kubernetes homework</title>
+      <style>
+        body { font-family: sans-serif; max-width: 700px; margin: 40px auto; }
+        button { margin: 4px; padding: 8px 14px; }
+        pre { background: #f4f4f4; padding: 12px; min-height: 80px; }
+      </style>
+    </head>
+    <body>
+      <h1>Kubernetes homework – C3IJYQ</h1>
+      <p>Nginx frontend + Python backend - <b>frissített oldal</b></p>
+      <button onclick="call('/api/message')">Üzenet</button>
+      <button onclick="call('/api/info')">Backend info</button>
+      <button onclick="call('/api/compute?seconds=5')">CPU-számítás (5 s)</button>
+      <pre id="out">Kattints egy gombra…</pre>
+      <script>
+        async function call(path) {
+          const out = document.getElementById('out');
+          out.textContent = 'Várakozás: ' + path + ' …';
+          try {
+            const r = await fetch(path);
+            out.textContent = r.status + '\n' + JSON.stringify(await r.json(), null, 2);
+          } catch (e) {
+            out.textContent = 'Hiba: ' + e;
+          }
+        }
+      </script>
+    </body>
+    </html>
+  nginx.conf: |
+    server {
+        listen 80;
+        server_name _;
+
+        location / {
+            root  /usr/share/nginx/html;
+            index index.html;
+        }
+
+        location /api/ {
+            proxy_pass http://python-backend:31235;
+            proxy_set_header Host              $host;
+            proxy_set_header X-Real-IP         $remote_addr;
+            proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+            proxy_read_timeout 60s;
+        }
+
+        location = /health {
+            proxy_pass http://python-backend:31235;
+        }
+    }
+kind: ConfigMap
+metadata:
+  creationTimestamp: null
+  name: nginx-config
+  namespace: c3ijyq
