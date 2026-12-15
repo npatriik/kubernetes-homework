@@ -1,7 +1,7 @@
 python:
   image:
     repository: npatriik/python-homework
-    tag: "1.0"
+    tag: "2.0"
     pullPolicy: IfNotPresent
   replicas: 2
   service:
@@ -47,6 +47,6 @@ loadGenerator:
       cpu: 200m
       memory: 128Mi
   config:
-    requestInterval: 1
-    computeDuration: 5
-    concurrentRequests: 3
+    requestInterval: 10
+    computeDuration: 1
+    concurrentRequests: 1
